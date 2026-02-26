@@ -6,7 +6,11 @@ import (
 )
 
 func main() {
-	cmd := exec.Command("/bin/sh")
+	var argv []string
+	if len(os.Args) > 1 {
+		argv = append([]string{"-c"}, os.Args[1:]...)
+	}
+	cmd := exec.Command("/bin/sh", argv...)
 
 	cmd.Stdin = os.Stdin
 	cmd.Stdout = os.Stdout
