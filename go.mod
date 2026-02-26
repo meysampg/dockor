@@ -1,0 +1,3 @@
+module dockor
+
+go 1.22.2
